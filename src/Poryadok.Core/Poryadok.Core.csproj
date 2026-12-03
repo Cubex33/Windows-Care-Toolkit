@@ -4,7 +4,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Microsoft.VisualBasic" />
-    <InternalsVisibleTo Include="Poryadok" />
+    <InternalsVisibleTo Include="WindowsCareToolkit" />
     <InternalsVisibleTo Include="Poryadok.Tests" />
   </ItemGroup>
 </Project>

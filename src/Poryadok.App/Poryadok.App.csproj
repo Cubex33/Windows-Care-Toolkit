@@ -3,7 +3,7 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net48</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
-    <AssemblyName>Poryadok</AssemblyName>
+    <AssemblyName>WindowsCareToolkit</AssemblyName><Product>Windows Care Toolkit</Product>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\Poryadok.Core\Poryadok.Core.csproj" />

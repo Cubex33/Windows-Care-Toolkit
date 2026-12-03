@@ -1,6 +1,6 @@
-# Poryadok for Windows
+# Windows Care Toolkit
 
-Poryadok is a desktop utility for Windows maintenance and diagnostics. It helps you see what is using memory and disk space, review startup entries, and reclaim space from temporary files.
+Windows Care Toolkit is a desktop utility for Windows maintenance and diagnostics. It helps you see what is using memory and disk space, review startup entries, and reclaim space from temporary files.
 
 ## Features
 
@@ -12,7 +12,7 @@ Poryadok is a desktop utility for Windows maintenance and diagnostics. It helps 
 
 ## Run on Windows
 
-Download [Poryadok-windows.zip](https://github.com/Cubex33/poryadok/releases/latest/download/Poryadok-windows.zip), extract all files into the same folder, and run Poryadok.exe. The app requires .NET Framework 4.8 or later and has a Russian-language interface. The app runs without administrator privileges. Some Windows tools it opens may request elevation.
+Download [Windows-Care-Toolkit.zip](https://github.com/Cubex33/poryadok/releases/latest/download/Windows-Care-Toolkit.zip), extract all files into the same folder, and run WindowsCareToolkit.exe. The app requires .NET Framework 4.8 or later and has a Russian-language interface. The app runs without administrator privileges. Some Windows tools it opens may request elevation.
 
 ## Architecture
 
@@ -32,4 +32,4 @@ On Windows, install the .NET SDK and the .NET Framework 4.8 developer pack. Open
 .\build.ps1
 ~~~
 
-The script builds the solution, runs the checks, and packages the app as dist/Poryadok-windows.zip.
+The script builds the solution, runs the checks, and packages the app as dist/Windows-Care-Toolkit.zip.

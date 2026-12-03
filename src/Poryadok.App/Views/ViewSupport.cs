@@ -61,7 +61,7 @@ namespace Poryadok.App
                     MessageBox.Show(this, "Сначала получите результаты.", "Экспорт");
                     return;
                 }
-                using (var dialog = new SaveFileDialog { Filter = "Таблица CSV (*.csv)|*.csv", FileName = "Poryadok.csv", OverwritePrompt = true })
+                using (var dialog = new SaveFileDialog { Filter = "Таблица CSV (*.csv)|*.csv", FileName = "WindowsCareToolkit.csv", OverwritePrompt = true })
                 {
                     if (dialog.ShowDialog(this) != DialogResult.OK) return;
                     try

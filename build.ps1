@@ -21,9 +21,9 @@ $app = Join-Path $PSScriptRoot "src\Poryadok.App\bin\$Configuration\net48"
 $output = Join-Path $PSScriptRoot 'dist'
 New-Item -ItemType Directory -Path $output -Force | Out-Null
 
-$files = @('Poryadok.exe', 'Poryadok.exe.config', 'Poryadok.Core.dll') | ForEach-Object {
+$files = @('WindowsCareToolkit.exe', 'WindowsCareToolkit.exe.config', 'Poryadok.Core.dll') | ForEach-Object {
     Join-Path $app $_
 }
-$archive = Join-Path $output 'Poryadok-windows.zip'
+$archive = Join-Path $output 'Windows-Care-Toolkit.zip'
 Compress-Archive -LiteralPath $files -DestinationPath $archive -Force
 Write-Output $archive

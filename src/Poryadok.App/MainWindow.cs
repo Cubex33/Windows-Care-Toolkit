@@ -22,7 +22,7 @@ namespace Poryadok.App
 
         public MainWindow()
         {
-            Text = "Порядок для Windows";
+            Text = "Windows Care Toolkit";
             AutoScaleMode = AutoScaleMode.Dpi;
             Size = new Size(1210, 770);
             MinimumSize = new Size(1060, 620);
@@ -39,7 +39,7 @@ namespace Poryadok.App
             menu.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
             menu.RowStyles.Add(new RowStyle(SizeType.Absolute, 89));
             menu.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-            menu.Controls.Add(new Label { Text = "Порядок", ForeColor = Color.White, Font = new Font("Segoe UI Semibold", 23),
+            menu.Controls.Add(new Label { Text = "Windows Care\nToolkit", ForeColor = Color.White, Font = new Font("Segoe UI Semibold", 19),
                 Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, Padding = new Padding(21, 0, 0, 0) }, 0, 0);
             menu.Controls.Add(navigation, 0, 1);
             frame.Controls.Add(menu, 0, 0);
