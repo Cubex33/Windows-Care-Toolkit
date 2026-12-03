@@ -30,7 +30,12 @@ namespace WindowsCareToolkit.App
                 try { Clipboard.SetText(((StartupEntry)list.SelectedItems[0].Tag).Command); }
                 catch (System.Runtime.InteropServices.ExternalException) { status.Text = "Буфер обмена занят. Повторите попытку."; }
             };
-            manage.Click += delegate { LaunchWindowsTool("Taskmgr.exe", "", status); };
+            manage.Click += async delegate
+            {
+                manage.Enabled = false;
+                try { await LaunchWindowsToolAsync("Taskmgr.exe", "", status); }
+                finally { if (!manage.IsDisposed) manage.Enabled = true; }
+            };
             refresh.Click += async delegate
             {
                 refresh.Enabled = false;

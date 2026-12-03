@@ -24,6 +24,7 @@ namespace WindowsCareToolkit.App
         {
             Text = "Windows Care Toolkit";
             AutoScaleMode = AutoScaleMode.Dpi;
+            DoubleBuffered = true;
             Size = new Size(1210, 770);
             MinimumSize = new Size(1060, 620);
             StartPosition = FormStartPosition.CenterScreen;
@@ -63,15 +64,16 @@ namespace WindowsCareToolkit.App
             pageHost.SuspendLayout();
             try
             {
-                if (activePage != null)
-                {
-                    pages[activePage].Hide();
-                    navigationButtons[activePage].BackColor = Rail;
-                    navigationButtons[activePage].ForeColor = Color.FromArgb(203, 217, 231);
-                }
+                string previousPage = activePage;
                 activePage = name;
-                pages[name].Show();
                 pages[name].BringToFront();
+                pages[name].Show();
+                if (previousPage != null)
+                {
+                    pages[previousPage].Hide();
+                    navigationButtons[previousPage].BackColor = Rail;
+                    navigationButtons[previousPage].ForeColor = Color.FromArgb(203, 217, 231);
+                }
                 navigationButtons[name].BackColor = Color.FromArgb(37, 71, 88);
                 navigationButtons[name].ForeColor = Color.White;
             }
@@ -87,13 +89,10 @@ namespace WindowsCareToolkit.App
             return button;
         }
 
-        private static ListView MakeList(bool checks, string value, string description)
+        private static ListView MakeList(bool checks, string value, string description, int firstColumnWidth = 132)
         {
-            var list = new ListView { Dock = DockStyle.Fill, View = View.Details, FullRowSelect = true, CheckBoxes = checks,
+            var list = new DetailsListView(value, description, firstColumnWidth) { Dock = DockStyle.Fill, FullRowSelect = true, CheckBoxes = checks,
                 ForeColor = Ink, BackColor = Color.White, BorderStyle = BorderStyle.FixedSingle, Margin = Padding.Empty, HideSelection = false };
-            list.Columns.Add(value, 132);
-            list.Columns.Add(description, 430);
-            list.Resize += delegate { list.Columns[1].Width = Math.Max(150, list.ClientSize.Width - 157); };
             return list;
         }
 

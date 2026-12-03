@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
 using System.IO;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace WindowsCareToolkit.App
@@ -37,40 +38,50 @@ namespace WindowsCareToolkit.App
             };
             FlowLayoutPanel actions;
             Label status;
-            var list = MakeList(false, "Инструмент", "Назначение");
+            var list = MakeList(false, "Инструмент", "Назначение", 230);
             AddPage("Инструменты Windows", "Выберите инструмент и нажмите «Открыть» или дважды щёлкните по строке.", list, out actions, out status);
-            list.Resize += delegate
-            {
-                list.Columns[0].Width = 230;
-                list.Columns[1].Width = Math.Max(150, list.ClientSize.Width - 255);
-            };
             foreach (var tool in tools)
                 list.Items.Add(new ListViewItem(new[] { tool.Name, tool.Purpose }) { Tag = tool });
             var open = MakeButton("Открыть");
             open.Enabled = false;
             actions.Controls.Add(open);
-            list.SelectedIndexChanged += delegate { open.Enabled = list.SelectedItems.Count > 0; };
-            EventHandler launch = delegate
+            bool launching = false;
+            list.SelectedIndexChanged += delegate { open.Enabled = !launching && list.SelectedItems.Count > 0; };
+            EventHandler launch = async delegate
             {
-                if (list.SelectedItems.Count == 0) return;
+                if (launching || list.SelectedItems.Count == 0) return;
                 var tool = (WindowsTool)list.SelectedItems[0].Tag;
-                LaunchWindowsTool(tool.Executable, tool.Arguments, status);
+                launching = true;
+                open.Enabled = false;
+                try { await LaunchWindowsToolAsync(tool.Executable, tool.Arguments, status); }
+                finally
+                {
+                    launching = false;
+                    if (!open.IsDisposed) open.Enabled = list.SelectedItems.Count > 0;
+                }
             };
             open.Click += launch;
             list.ItemActivate += launch;
         }
 
-        private static void LaunchWindowsTool(string executable, string arguments, Label status)
+        private static async Task LaunchWindowsToolAsync(string executable, string arguments, Label status)
         {
+            status.Text = "Запуск инструмента…";
             try
             {
-                string system = Environment.SystemDirectory;
-                string file = Path.Combine(system, executable);
-                var settings = new ProcessStartInfo(file, arguments) { WorkingDirectory = system, UseShellExecute = true };
-                using (Process.Start(settings)) { }
-                status.Text = "Команда запуска отправлена.";
+                await Task.Run(() =>
+                {
+                    string system = Environment.SystemDirectory;
+                    string file = Path.Combine(system, executable);
+                    var settings = new ProcessStartInfo(file, arguments) { WorkingDirectory = system, UseShellExecute = true };
+                    using (Process.Start(settings)) { }
+                });
+                if (!status.IsDisposed) status.Text = "Команда запуска отправлена.";
             }
-            catch (Exception error) { status.Text = error.Message; }
+            catch (Exception error)
+            {
+                if (!status.IsDisposed) status.Text = error.Message;
+            }
         }
     }
 }
