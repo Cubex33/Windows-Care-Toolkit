@@ -6,6 +6,6 @@
     <AssemblyName>WindowsCareToolkit</AssemblyName><Product>Windows Care Toolkit</Product>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Poryadok.Core\Poryadok.Core.csproj" />
+    <ProjectReference Include="..\WindowsCareToolkit.Core\WindowsCareToolkit.Core.csproj" />
   </ItemGroup>
 </Project>

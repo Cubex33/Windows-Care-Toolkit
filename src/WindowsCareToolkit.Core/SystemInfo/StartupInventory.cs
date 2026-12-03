@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using Microsoft.Win32;
 
-namespace Poryadok.Core.SystemInfo
+namespace WindowsCareToolkit.Core.SystemInfo
 {
     internal sealed class StartupEntry
     {
@@ -46,7 +46,7 @@ namespace Poryadok.Core.SystemInfo
                 read();
                 return 0;
             }
-            catch (Exception error) when (Poryadok.Core.Storage.FileSystemChecks.IsIoError(error))
+            catch (Exception error) when (WindowsCareToolkit.Core.Storage.FileSystemChecks.IsIoError(error))
             {
                 return 1;
             }

@@ -5,9 +5,9 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using Microsoft.VisualBasic.Devices;
-using Poryadok.Core.Storage;
+using WindowsCareToolkit.Core.Storage;
 
-namespace Poryadok.Core.SystemInfo
+namespace WindowsCareToolkit.Core.SystemInfo
 {
     internal sealed class MemorySnapshot
     {

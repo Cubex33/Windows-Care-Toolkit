@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
 
-namespace Poryadok.App
+namespace WindowsCareToolkit.App
 {
     internal sealed partial class MainWindow : Form
     {

@@ -4,6 +4,6 @@
     <TargetFramework>net48</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Poryadok.Core\Poryadok.Core.csproj" />
+    <ProjectReference Include="..\..\src\WindowsCareToolkit.Core\WindowsCareToolkit.Core.csproj" />
   </ItemGroup>
 </Project>

@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Windows.Forms;
 
-namespace Poryadok.App
+namespace WindowsCareToolkit.App
 {
     internal static class Program
     {

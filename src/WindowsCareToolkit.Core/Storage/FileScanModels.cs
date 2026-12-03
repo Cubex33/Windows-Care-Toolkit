@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Poryadok.Core.Storage
+namespace WindowsCareToolkit.Core.Storage
 {
     internal sealed class DiskFile
     {

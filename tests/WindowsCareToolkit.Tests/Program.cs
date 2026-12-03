@@ -2,8 +2,8 @@
 using System.IO;
 using System.Linq;
 using System.Threading;
-using Poryadok.Core.Storage;
-using Poryadok.Core.SystemInfo;
+using WindowsCareToolkit.Core.Storage;
+using WindowsCareToolkit.Core.SystemInfo;
 
 internal sealed class ScannerChecks : IProgress<string>
 {

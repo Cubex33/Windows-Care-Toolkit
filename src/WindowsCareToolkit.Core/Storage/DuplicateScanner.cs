@@ -5,7 +5,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Threading;
 
-namespace Poryadok.Core.Storage
+namespace WindowsCareToolkit.Core.Storage
 {
     internal sealed class DuplicateGroup
     {

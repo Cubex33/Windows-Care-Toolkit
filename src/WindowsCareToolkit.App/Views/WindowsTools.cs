@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Windows.Forms;
 
-namespace Poryadok.App
+namespace WindowsCareToolkit.App
 {
     internal sealed partial class MainWindow
     {

@@ -5,13 +5,13 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Poryadok.App", "src\Poryadok.App\Poryadok.App.csproj", "{E44D5307-5029-4469-9305-4B9EEE46596E}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WindowsCareToolkit.App", "src\WindowsCareToolkit.App\WindowsCareToolkit.App.csproj", "{E44D5307-5029-4469-9305-4B9EEE46596E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Poryadok.Core", "src\Poryadok.Core\Poryadok.Core.csproj", "{36A91E13-EAF7-488E-B941-D3B00439AF67}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WindowsCareToolkit.Core", "src\WindowsCareToolkit.Core\WindowsCareToolkit.Core.csproj", "{36A91E13-EAF7-488E-B941-D3B00439AF67}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Poryadok.Tests", "tests\Poryadok.Tests\Poryadok.Tests.csproj", "{C1D4DF66-D8E9-4B1B-9D82-7D9B97074128}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WindowsCareToolkit.Tests", "tests\WindowsCareToolkit.Tests\WindowsCareToolkit.Tests.csproj", "{C1D4DF66-D8E9-4B1B-9D82-7D9B97074128}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

@@ -5,6 +5,6 @@
   <ItemGroup>
     <Reference Include="Microsoft.VisualBasic" />
     <InternalsVisibleTo Include="WindowsCareToolkit" />
-    <InternalsVisibleTo Include="Poryadok.Tests" />
+    <InternalsVisibleTo Include="WindowsCareToolkit.Tests" />
   </ItemGroup>
 </Project>

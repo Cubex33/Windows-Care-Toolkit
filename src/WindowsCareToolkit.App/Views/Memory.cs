@@ -2,9 +2,9 @@
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Poryadok.Core.SystemInfo;
+using WindowsCareToolkit.Core.SystemInfo;
 
-namespace Poryadok.App
+namespace WindowsCareToolkit.App
 {
     internal sealed partial class MainWindow
     {

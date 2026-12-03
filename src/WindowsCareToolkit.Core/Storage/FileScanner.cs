@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading;
 
-namespace Poryadok.Core.Storage
+namespace WindowsCareToolkit.Core.Storage
 {
     internal static class FileScanner
     {

@@ -1,7 +1,7 @@
 ﻿using System;
 using System.IO;
 
-namespace Poryadok.Core.Storage
+namespace WindowsCareToolkit.Core.Storage
 {
     internal static class FileSystemChecks
     {

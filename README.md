@@ -12,21 +12,21 @@ Windows Care Toolkit is a desktop utility for Windows maintenance and diagnostic
 
 ## Run on Windows
 
-Download [Windows-Care-Toolkit.zip](https://github.com/Cubex33/poryadok/releases/latest/download/Windows-Care-Toolkit.zip), extract all files into the same folder, and run WindowsCareToolkit.exe. The app requires .NET Framework 4.8 or later and has a Russian-language interface. The app runs without administrator privileges. Some Windows tools it opens may request elevation.
+Download [Windows-Care-Toolkit.zip](https://github.com/Cubex33/Windows-Care-Toolkit/releases/latest/download/Windows-Care-Toolkit.zip), extract all files into the same folder, and run WindowsCareToolkit.exe. The app requires .NET Framework 4.8 or later and has a Russian-language interface. The app runs without administrator privileges. Some Windows tools it opens may request elevation.
 
 ## Architecture
 
 | Project | Responsibility |
 | --- | --- |
-| Poryadok.App | WinForms interface, navigation, dialogs, and CSV export |
-| Poryadok.Core | File scanning, cleanup, duplicate detection, system snapshots, and startup inventory |
-| Poryadok.Tests | Automated checks for the core services |
+| WindowsCareToolkit.App | WinForms interface, navigation, dialogs, and CSV export |
+| WindowsCareToolkit.Core | File scanning, cleanup, duplicate detection, system snapshots, and startup inventory |
+| WindowsCareToolkit.Tests | Automated checks for the core services |
 
 The core has no WinForms dependency. Long-running operations run outside the UI thread. Large-file and duplicate scans can be cancelled.
 
 ## Build from source
 
-On Windows, install the .NET SDK and the .NET Framework 4.8 developer pack. Open Poryadok.sln in Visual Studio or run this from the repository root:
+On Windows, install the .NET SDK and the .NET Framework 4.8 developer pack. Open WindowsCareToolkit.sln in Visual Studio or run this from the repository root:
 
 ~~~powershell
 .\build.ps1
