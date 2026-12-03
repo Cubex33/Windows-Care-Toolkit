@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.VisualBasic" />
+    <InternalsVisibleTo Include="Poryadok" />
+    <InternalsVisibleTo Include="Poryadok.Tests" />
+  </ItemGroup>
+</Project>

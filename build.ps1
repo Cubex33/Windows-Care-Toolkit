@@ -1,17 +1,29 @@
+﻿[CmdletBinding()]
+param(
+    [ValidateSet('Debug', 'Release')]
+    [string]$Configuration = 'Release'
+)
+
 $ErrorActionPreference = 'Stop'
-$compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
-if (!(Test-Path -LiteralPath $compiler)) {
-    throw "The .NET Framework C# compiler was not found: $compiler"
-}
-
-$outputDirectory = Join-Path $PSScriptRoot 'dist'
-$outputFile = Join-Path $outputDirectory 'Poryadok.exe'
-$sourceFiles = Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'src') -Filter '*.cs' -File
-New-Item -ItemType Directory -Path $outputDirectory -Force | Out-Null
-
-& $compiler /nologo /target:winexe /platform:anycpu /optimize+ /reference:Microsoft.VisualBasic.dll "/out:$outputFile" $sourceFiles.FullName
+$solution = Join-Path $PSScriptRoot 'Poryadok.sln'
+dotnet build $solution -c $Configuration -m:1
 if ($LASTEXITCODE -ne 0) {
-    throw "The build failed (exit code $LASTEXITCODE)."
+    throw "Build failed (exit code $LASTEXITCODE)."
 }
 
-Write-Output $outputFile
+$tests = Join-Path $PSScriptRoot "tests\Poryadok.Tests\bin\$Configuration\net48\Poryadok.Tests.exe"
+& $tests
+if ($LASTEXITCODE -ne 0) {
+    throw "Tests failed (exit code $LASTEXITCODE)."
+}
+
+$app = Join-Path $PSScriptRoot "src\Poryadok.App\bin\$Configuration\net48"
+$output = Join-Path $PSScriptRoot 'dist'
+New-Item -ItemType Directory -Path $output -Force | Out-Null
+
+$files = @('Poryadok.exe', 'Poryadok.exe.config', 'Poryadok.Core.dll') | ForEach-Object {
+    Join-Path $app $_
+}
+$archive = Join-Path $output 'Poryadok-windows.zip'
+Compress-Archive -LiteralPath $files -DestinationPath $archive -Force
+Write-Output $archive
